@@ -1,0 +1,302 @@
+/* ===== ADMIN — Тёмная тема Control Room ===== */
+.admin-body {
+    background: #0E0E10;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+}
+
+.admin-wrapper {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    background: #141417;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+.admin-logo .fw-bold {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #fff;
+}
+.admin-logo .text-muted-cine {
+    color: #6C6C70 !important;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.admin-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    color: #A0A0A8;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    position: relative;
+}
+.admin-link i {
+    font-size: 1.1rem;
+}
+.admin-link:hover {
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+}
+.admin-link.active {
+    background: var(--cine-amber);
+    color: #0E0E10;
+    font-weight: 600;
+}
+.admin-badge {
+    position: absolute;
+    right: 12px;
+    background: var(--cine-amber);
+    color: #0E0E10;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.admin-status {
+    margin-top: auto;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+}
+
+/* Main */
+.admin-main {
+    padding: 2rem 2.5rem;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Topbar */
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.admin-page-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+.admin-page-subtitle {
+    color: #A0A0A8;
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+}
+
+.btn-admin-outline {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+}
+.btn-admin-outline:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+/* Метрики */
+.admin-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+@media (max-width: 1200px) { .admin-metrics { grid-template-columns: repeat(2, 1fr); } }
+
+.metric-box {
+    background: #1A1A1D;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+.metric-box-label {
+    color: #A0A0A8;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+.metric-box-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+.metric-box-trend {
+    font-size: 0.8rem;
+    color: #22C55E;
+}
+.metric-box-trend.down { color: #EF4444; }
+
+/* Графики */
+.admin-charts {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+@media (max-width: 992px) { .admin-charts { grid-template-columns: 1fr; } }
+
+.chart-card {
+    background: #1A1A1D;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 1.5rem;
+}
+.chart-card h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+.chart-legend {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: #A0A0A8;
+    margin-bottom: 1rem;
+}
+.chart-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.chart-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* Таблицы */
+.admin-table-card {
+    background: #1A1A1D;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.admin-table-card h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+.admin-table-card .subtitle {
+    color: #A0A0A8;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.admin-table th {
+    text-align: left;
+    color: #A0A0A8;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-weight: 500;
+}
+.admin-table td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+
+.admin-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.admin-user-cell img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Кнопки в админке */
+.btn-admin-amber {
+    background: var(--cine-amber);
+    color: #0E0E10;
+    border: none;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.btn-admin-amber:hover {
+    background: #ffc76e;
+    color: #0E0E10;
+}
+.btn-admin-ghost {
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+.btn-admin-ghost:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+/* Формы в админке */
+.admin-form-control {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+}
+.admin-form-control:focus {
+    background: rgba(255,255,255,0.06);
+    border-color: var(--cine-amber);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(255,184,76,0.15);
+}
+.admin-form-control option {
+    background: #1A1A1D;
+}

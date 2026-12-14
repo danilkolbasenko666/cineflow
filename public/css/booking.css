@@ -1,0 +1,429 @@
+/* ===== BOOKING — Светлая тема бронирования ===== */
+.booking-body {
+    background: #F5F5F7;
+    color: #0E0E10;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+/* ===== Верхняя панель ===== */
+.booking-topbar {
+    background: #fff;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.booking-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0E0E10;
+}
+.booking-topbar-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6C6C70;
+}
+
+/* ===== Кнопка "К профилю" ===== */
+.booking-back-btn {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 10px;
+    padding: 0.6rem 1.25rem;
+    color: #0E0E10;
+    text-decoration: none !important;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+    transition: all 0.2s ease;
+}
+.booking-back-btn:hover {
+    background: #F5F5F7;
+    color: #0E0E10;
+    text-decoration: none !important;
+}
+
+/* Stepper — киноплёнка */
+.booking-stepper {
+    background: #0E0E10;
+    border-radius: 16px;
+    padding: 14px 1rem; /* увеличенный padding сверху/снизу под перфорацию */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    position: relative;
+    margin-bottom: 2rem;
+    overflow: hidden; /* ← главное: обрезает всё, что вылезает */
+}
+
+/* Перфорация сверху и снизу — внутри блока */
+.booking-stepper::before,
+.booking-stepper::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-image: radial-gradient(
+        ellipse 5px 2px at center,
+        #3A3A3D 0%,
+        #3A3A3D 100%,
+        transparent 100%
+    );
+    background-size: 18px 4px;
+    background-repeat: repeat-x;
+    background-position: center;
+    opacity: 0.9;
+}
+.booking-stepper::before { top: 5px; }
+.booking-stepper::after { bottom: 5px; }
+
+.stepper-step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    color: #A0A0A8;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+.stepper-step.active {
+    background: var(--cine-amber);
+    color: #0E0E10;
+}
+.step-icon {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 24px;
+}
+.step-label {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* ===== Заголовок страницы ===== */
+.booking-page-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #0E0E10;
+    margin-bottom: 0.5rem;
+}
+.booking-page-subtitle {
+    color: #6C6C70;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== Опции услуг с radio ===== */
+.service-option {
+    display: block;
+    background: #fff;
+    border: 2px solid rgba(0,0,0,0.08);
+    border-radius: 14px;
+    padding: 1.25rem 1.25rem 1.25rem 3.5rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+.service-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.service-option:hover {
+    border-color: rgba(108, 92, 231, 0.3);
+}
+.service-option.selected {
+    border-color: var(--cine-purple);
+    background: rgba(108, 92, 231, 0.02);
+}
+.service-option-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.service-option-info {
+    flex: 1;
+}
+.service-option-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0E0E10;
+    margin-bottom: 0.25rem;
+}
+.service-option-desc {
+    color: #6C6C70;
+    font-size: 0.85rem;
+    margin: 0;
+}
+.service-option-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0E0E10;
+    white-space: nowrap;
+}
+
+/* Radio-индикатор (круг слева) */
+.service-option::before {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.15);
+    background: #F0F0F3;
+    transition: all 0.2s ease;
+}
+.service-option.selected::before {
+    background: var(--cine-purple);
+    border-color: var(--cine-purple);
+}
+.service-option.selected::after {
+    content: '✓';
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+/* ===== Кнопки действий ===== */
+.booking-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.btn-cancel {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.1);
+    color: #0E0E10;
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+.btn-cancel:hover {
+    background: #F5F5F7;
+    color: #0E0E10;
+    text-decoration: none !important;
+}
+
+/* ===== Сайдбар ===== */
+.booking-sidebar {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.06);
+    position: sticky;
+    top: 90px;
+}
+.booking-sidebar-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.booking-sidebar-author img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.booking-sidebar-author-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #0E0E10;
+}
+.booking-sidebar-author-rating {
+    font-size: 0.85rem;
+    color: #6C6C70;
+}
+.booking-sidebar-divider {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    margin: 1rem 0;
+}
+.booking-sidebar-service {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0E0E10;
+    margin-bottom: 0.25rem;
+}
+.booking-sidebar-service-desc {
+    color: #6C6C70;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+.booking-sidebar-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+.booking-sidebar-label {
+    color: #6C6C70;
+}
+.booking-sidebar-value {
+    color: #0E0E10;
+    font-weight: 500;
+}
+.booking-sidebar-total {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0E0E10;
+}
+.booking-sidebar-footer {
+    font-size: 0.75rem;
+    color: #A0A0A8;
+    margin-top: 1rem;
+}
+
+/* ===== Скрытие шагов ===== */
+.booking-step {
+    display: none;
+}
+.booking-step.active {
+    display: block;
+}
+
+/* ===== Календарь ===== */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+}
+.calendar-day-header {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #A0A0A8;
+    text-transform: uppercase;
+    padding: 0.5rem 0;
+}
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #F0F0F3;
+    color: #0E0E10;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+.calendar-day:hover:not(.disabled):not(.busy) {
+    background: rgba(255, 184, 76, 0.2);
+}
+.calendar-day.selected {
+    background: var(--cine-amber);
+    color: var(--cine-dark);
+    font-weight: 600;
+}
+.calendar-day.free {
+    background: rgba(255, 184, 76, 0.15);
+}
+.calendar-day.busy,
+.calendar-day.disabled {
+    background: #E8E8EC;
+    color: #A0A0A8;
+    cursor: not-allowed;
+}
+.calendar-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 0.25rem;
+}
+.calendar-dot.free { background: var(--cine-amber); }
+.calendar-dot.busy { background: #E8E8EC; }
+.calendar-dot.booked { background: var(--cine-purple); }
+
+/* ===== Слоты времени ===== */
+.time-slot {
+    background: #fff;
+    border: 2px solid rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+.time-slot:hover {
+    border-color: var(--cine-amber);
+}
+.time-slot.selected {
+    background: var(--cine-amber);
+    color: var(--cine-dark);
+    border-color: var(--cine-amber);
+    font-weight: 600;
+}
+
+/* ===== Формы в светлой теме ===== */
+.booking-body .form-control,
+.booking-body .form-select {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.1);
+    color: #0E0E10;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+}
+.booking-body .form-control:focus,
+.booking-body .form-select:focus {
+    border-color: var(--cine-purple);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+}
+.booking-body .form-label {
+    color: #6C6C70;
+    font-weight: 500;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 992px) {
+    .booking-stepper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 576px) {
+    .booking-stepper {
+        grid-template-columns: 1fr;
+    }
+    .booking-page-title {
+        font-size: 1.75rem;
+    }
+}

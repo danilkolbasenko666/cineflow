@@ -1,0 +1,524 @@
+/* ===== DASHBOARD — Светлая тема личного кабинета ===== */
+.dashboard-body {
+    background: #F5F5F7;
+    color: #0E0E10;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Верхняя панель */
+.dashboard-topbar {
+    background: #fff;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.dashboard-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0E0E10;
+}
+
+/* Обёртка */
+.dashboard-wrapper {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 64px);
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+    background: #0E0E10;
+    color: #fff;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.sidebar-header .text-muted-cine {
+    color: #A0A0A8 !important;
+}
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    color: #A0A0A8;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.sidebar-link i {
+    font-size: 1.1rem;
+}
+.sidebar-link:hover {
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+}
+.sidebar-link.active {
+    background: var(--cine-amber);
+    color: #0E0E10;
+    font-weight: 600;
+}
+
+/* Виджет */
+.sidebar-widget {
+    margin-top: auto;
+    background: var(--cine-card);
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+/* Основной контент */
+.dashboard-main {
+    padding: 2.5rem 3rem;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Заголовок страницы */
+.page-header {
+    margin-bottom: 2rem;
+}
+.page-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0E0E10;
+    margin-bottom: 0.5rem;
+}
+.page-subtitle {
+    color: #6C6C70;
+    font-size: 0.95rem;
+}
+.page-meta {
+    color: #A0A0A8;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.5rem;
+}
+
+/* Табы статусов */
+.status-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+.status-tab {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    color: #0E0E10;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.status-tab:hover {
+    border-color: var(--cine-amber);
+}
+.status-tab.active {
+    background: #0E0E10;
+    color: #fff;
+    border-color: #0E0E10;
+}
+
+/* Карточка заказа */
+.order-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 16px;
+    padding: 1.25rem;
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+.order-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+.order-preview {
+    width: 160px;
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.order-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.order-info {
+    flex: 1;
+}
+.order-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+.order-author {
+    color: #6C6C70;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+.order-meta {
+    color: #6C6C70;
+    font-size: 0.85rem;
+}
+.order-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Бейджи статусов */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.status-pending { background: #FFF4E5; color: #B8860B; }
+.status-confirmed { background: #E8F4FD; color: #1976D2; }
+.status-in_progress { background: #F3E8FF; color: #7B1FA2; }
+.status-completed { background: #E8F5E9; color: #2E7D32; }
+.status-cancelled { background: #FFEBEE; color: #C62828; }
+
+/* Секция */
+.dashboard-section {
+    margin-bottom: 3rem;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Карточка материала */
+.material-card {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    cursor: pointer;
+}
+.material-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.material-card:hover img {
+    transform: scale(1.05);
+}
+.material-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    padding: 0.35rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+.material-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    color: #0E0E10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Карточка избранного */
+.fav-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+.fav-card-media {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+}
+.fav-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.fav-card-body {
+    padding: 1rem;
+}
+.fav-card-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.fav-card-author img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Кнопка "Сравнить" */
+.btn-compare {
+    background: var(--cine-amber);
+    color: #0E0E10;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.btn-compare:hover {
+    background: #ffc76e;
+    color: #0E0E10;
+}
+
+/* Кнопка "Скачать всё" */
+.btn-download-all {
+    background: #0E0E10;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+}
+.btn-download-all:hover {
+    background: #2C2C2E;
+    color: #fff;
+}
+
+/* Формы настроек */
+.settings-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 2rem;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+.settings-card .form-label {
+    font-weight: 500;
+    color: #0E0E10;
+    margin-bottom: 0.5rem;
+}
+.settings-card .form-control {
+    background: #F5F5F7;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+}
+.settings-card .form-control:focus {
+    background: #fff;
+    border-color: var(--cine-amber);
+    box-shadow: 0 0 0 3px rgba(255,184,76,0.15);
+}
+
+/* Адаптив */
+@media (max-width: 992px) {
+    .dashboard-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .dashboard-sidebar {
+        display: none;
+    }
+    .dashboard-main {
+        padding: 1.5rem;
+    }
+}
+
+
+/* ===== Author Studio — специфичные стили ===== */
+.metric-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+.metric-label {
+    color: #6C6C70;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+.metric-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0E0E10;
+    margin-bottom: 0.25rem;
+}
+.metric-trend {
+    font-size: 0.8rem;
+    color: #A0A0A8;
+}
+.metric-trend.up {
+    color: #2E7D32;
+}
+
+/* Бейдж количества заявок */
+.pending-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cine-amber);
+    color: #0E0E10;
+    border-radius: 20px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Таблица заявок */
+.bookings-table {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 14px;
+    overflow: hidden;
+}
+.booking-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    align-items: center;
+}
+.booking-row:last-child {
+    border-bottom: none;
+}
+.booking-client {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.booking-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+.booking-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Зона загрузки */
+.upload-zone {
+    background: #fff;
+    border: 2px dashed rgba(0,0,0,0.12);
+    border-radius: 14px;
+    padding: 2.5rem;
+    text-align: center;
+    color: #0E0E10;
+    transition: all 0.3s ease;
+}
+.upload-zone:hover,
+.upload-zone.dragover {
+    border-color: var(--cine-amber);
+    background: rgba(255, 184, 76, 0.04);
+}
+.upload-zone i {
+    font-size: 2rem;
+    color: var(--cine-purple);
+}
+
+/* Сетка портфолио в админке */
+.portfolio-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+.portfolio-admin-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: #F0F0F3;
+}
+.portfolio-admin-item img,
+.portfolio-admin-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.portfolio-admin-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.portfolio-admin-item:hover .portfolio-admin-actions {
+    opacity: 1;
+}
+
+/* Мини-календарь в сайдбаре */
+.mini-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.25rem;
+}
+.mini-calendar .calendar-day {
+    aspect-ratio: 1;
+    font-size: 0.8rem;
+}
+
+/* Автор в сайдбаре */
+.sidebar-author {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== Звёздный рейтинг в форме отзыва ===== */
+.rating-input {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 0.25rem;
+}
+.rating-input input {
+    display: none;
+}
+.rating-input label {
+    font-size: 1.5rem;
+    color: #E0E0E0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.rating-input input:checked ~ label,
+.rating-input label:hover,
+.rating-input label:hover ~ label {
+    color: var(--cine-amber);
+}
