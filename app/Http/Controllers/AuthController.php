@@ -98,7 +98,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Клиент хочет стать автором — меняем роль
+     * Клиент хочет стать автором 
      */
     public function switchToAuthor(Request $request)
     {

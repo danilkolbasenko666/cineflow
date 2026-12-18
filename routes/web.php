@@ -146,8 +146,3 @@ Route::middleware('auth')->get('/dashboard', function () {
         default   => redirect()->route('client.dashboard'),
     };
 })->name('dashboard');
-
-/* ============================================================
-   ЗАГЛУШКА: Менеджер (в разработке)
-   ============================================================ */
-Route::middleware(['auth', 'role:manager'])->get('/manager', fn() => 'Кабинет менеджера (в разработке)')->name('manager.dashboard');

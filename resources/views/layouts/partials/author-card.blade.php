@@ -1,4 +1,4 @@
-{{-- Карточка автора (кликабельная) --}}
+{{-- Карточка автора --}}
 <div class="col-md-6 col-lg-4">
     <a href="{{ route('authors.show', $author) }}" class="cine-card-link d-block h-100 text-decoration-none">
         <div class="cine-card h-100">
@@ -8,7 +8,7 @@
                 <img src="{{ $author->portfolios->first()?->url ?? asset('image/portfolio/port-m.png') }}"
                      alt="{{ $author->name }}">
 
-                {{-- Сердечко "В избранное" (поверх ссылки) --}}
+                {{-- Сердечко "В избранное" --}}
                 @php
                     $isFav = auth()->check()
                         && auth()->user()->favorites()->where('author_id', $author->id)->exists();
@@ -19,11 +19,6 @@
                         onclick="event.preventDefault(); event.stopPropagation();">
                     <i class="bi {{ $isFav ? 'bi-heart-fill' : 'bi-heart' }}"></i>
                 </button>
-
-                {{-- Бейдж длительности --}}
-                <span class="badge-duration">
-                    <i class="bi bi-play-fill"></i> SHOWREEL 00:24
-                </span>
             </div>
 
             {{-- Контент --}}
@@ -54,7 +49,7 @@
 
                 <hr class="border-secondary">
 
-                {{-- Съёмки (слева) + Цена (справа) --}}
+                {{-- Съёмки  + Цена  --}}
                 <div class="d-flex justify-content-between align-items-center">
                     <span class="text-muted-cine small">
                         {{ $author->completed_count ?? $author->completed_bookings_count ?? 0 }} съёмок

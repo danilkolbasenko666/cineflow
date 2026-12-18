@@ -6,8 +6,8 @@
 
 <div class="page-header">
     <h1 class="page-title">Ваш следующий кадр</h1>
-    <p class="page-subtitle">Доброе утро, {{ explode(' ', auth()->user()->name)[0] }}. Вдохновение уже рядом.</p>
-    <div class="page-meta">ДЕМО-ДАННЫЕ · {{ now()->format('F Y') }}</div>
+    <p class="page-subtitle">Доброе утро, {{ ucfirst(explode(' ', auth()->user()->name)[0]) }}. Вдохновение уже рядом.</p>
+    <div class="page-meta">ДЕМО-ДАННЫЕ · {{ now()->translatedFormat('F Y') }}</div>
 </div>
 
 {{-- Метрики --}}
@@ -67,13 +67,18 @@
                     </div>
                     <div class="booking-price">{{ number_format((float)$booking->total_price, 0, ',', ' ') }} ₽</div>
                     <div class="booking-actions">
-                        <form action="{{ route('author.bookings.confirm', $booking) }}" method="POST" class="d-inline">
+                        <form action="{{ route('author.bookings.confirm', $booking) }}" method="POST">
                             @csrf
-                            <button type="submit" class="btn btn-amber btn-sm">Подтвердить</button>
+                            <button type="submit" class="booking-action-btn btn-confirm">
+                                Подтвердить
+                            </button>
                         </form>
-                        <form action="{{ route('author.bookings.cancel', $booking) }}" method="POST" class="d-inline">
+                        <form action="{{ route('author.bookings.cancel', $booking) }}" method="POST"
+                            onsubmit="return confirm('Отклонить заявку?')">
                             @csrf
-                            <button type="submit" class="btn btn-outline-secondary btn-sm">Отклонить</button>
+                            <button type="submit" class="booking-action-btn btn-reject">
+                                Отклонить
+                            </button>
                         </form>
                     </div>
                 </div>

@@ -6,9 +6,9 @@
 
 {{-- Заголовок --}}
 <div class="page-header">
-    <div class="page-meta">ДЕМО-ДАННЫЕ · ИЮНЬ 2026</div>
-    <h1 class="page-title">Ваши истории, {{ explode(' ', auth()->user()->name)[0] }}</h1>
+    <h1 class="page-title">Ваши истории, {{ ucfirst(explode(' ', auth()->user()->name)[0]) }}</h1>
     <p class="page-subtitle">Всё о ваших съёмках — в одном месте.</p>
+    <div class="page-meta">ДЕМО-ДАННЫЕ · {{ now()->translatedFormat('F Y') }}</div>
 </div>
 
 {{-- Мои заказы --}}
@@ -20,7 +20,7 @@
         </a>
     </div>
 
-    {{-- Табы статусов (pill-кнопки) --}}
+    {{-- Табы статусов  --}}
     <div class="status-tabs">
         <a href="{{ route('client.orders') }}"
            class="status-tab {{ !$status || $status === 'all' ? 'active' : '' }}">
@@ -44,7 +44,7 @@
         </a>
     </div>
 
-    {{-- Сетка заказов (2 колонки) --}}
+    {{-- Сетка заказов --}}
     @if($bookings->count() > 0)
         <div class="row g-3">
             @foreach($bookings as $booking)
@@ -87,7 +87,7 @@
     @endif
 </section>
 
-{{-- Готовые материалы (всегда показываем, даже если пусто — с демо) --}}
+{{-- Готовые материалы  --}}
 <section class="dashboard-section">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>

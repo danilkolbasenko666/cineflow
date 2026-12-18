@@ -31,7 +31,7 @@ class Booking extends Model
     public function service(): BelongsTo { return $this->belongsTo(Service::class); }
     public function review(): HasOne { return $this->hasOne(Review::class); }
 
-    // Статусы с цветами (для бейджей)
+    // Статусы с цветами 
     public static function statusColors(): array
     {
         return [

@@ -3,22 +3,36 @@
 @section('title', $author->name . ' — CineFlow')
 
 @php
-    // Обложка профиля по первой букве фамилии (hero-m.png, hero-v.png и т.д.)
-    $coverLetter = mb_strtolower(mb_substr($author->name, 0, 1));
-    $coverPath = 'image/authors/hero-' . $coverLetter . '.png';
+    // ===== МАППИНГ ФОНОВ ПО ID АВТОРА =====
+    $heroMap = [
+        1 => 'hero-m.png',    // Александр Морозов
+        2 => 'hero-v.png',    // Мария Волкова
+        3 => 'hero-k.png',    // Даниил Ким
+        4 => 'hero-b.png',    // Анастасия Белова
+        5 => 'hero-s.png',    // Артём Соколов
+        6 => 'hero-lis.png',  // Елена Лис
+    ];
+    $heroFile = $heroMap[$author->id] ?? 'hero-m.png';
+    $finalCover = asset('image/authors/' . $heroFile);
+
+    // Аватар с fallback
+    $avatarUrl = $author->avatar
+        ? asset('image/' . $author->avatar)
+        : 'https://i.pravatar.cc/140?u=' . $author->id;
+
+    // Статус избранного
+    $isFav = auth()->check()
+        && auth()->user()->favorites()->where('author_id', $author->id)->exists();
+
+    // Рейтинг: если отзывов нет — показываем 0.0
+    $avgRating = $author->reviews_avg_rating ?? 0;
 @endphp
 
 @section('content')
 
 {{-- ===== HERO-ОБЛОЖКА ===== --}}
-<section class="cine-hero" style="min-height: 50vh; background-image: url('{{ asset($coverPath) }}');">
-    <div class="container position-relative" style="z-index: 2;">
-        <div class="d-flex justify-content-end">
-            <span class="badge-duration">
-                <i class="bi bi-play-fill"></i> СМОТРЕТЬ SHOWREEL 00:24
-            </span>
-        </div>
-    </div>
+<section class="cine-hero"
+         style="min-height: 50vh; background-image: url('{{ $finalCover }}'); background-size: cover; background-position: center;">
 </section>
 
 <div class="container" style="margin-top: -80px; position: relative; z-index: 3;">
@@ -26,7 +40,7 @@
     {{-- ===== ШАПКА ПРОФИЛЯ ===== --}}
     <div class="row align-items-end mb-4">
         <div class="col-auto">
-            <img src="{{ asset('image/' . $author->avatar) }}"
+            <img src="{{ $avatarUrl }}"
                  alt="{{ $author->name }}"
                  class="rounded-circle border border-3 border-secondary"
                  width="140" height="140"
@@ -42,37 +56,48 @@
                 @endif
                 <span class="text-muted-cine">{{ $author->city }} · Фотограф и видеограф</span>
             </div>
+            <p class="text-muted-cine mt-3 mb-0" style="max-width: 600px;">{{ $author->bio }}</p>
+        </div>
+        <div class="col-auto text-end">
+            {{-- Сердечко "В избранное" --}}
+            <button class="btn-favorite {{ $isFav ? 'active' : '' }}"
+                    style="position: static; background: rgba(255,255,255,0.08);"
+                    title="В избранное"
+                    data-author-id="{{ $author->id }}">
+                <i class="bi {{ $isFav ? 'bi-heart-fill' : 'bi-heart' }}"></i>
+            </button>
         </div>
     </div>
 
-    {{-- ===== ОПИСАНИЕ + РЕЙТИНГ ===== --}}
+    {{-- ===== РЕЙТИНГ (справа, над табами) ===== --}}
     <div class="row mb-4">
-        <div class="col-md-8">
-            <p class="text-muted-cine">{{ $author->bio }}</p>
-        </div>
-        <div class="col-md-4 text-md-end">
-            <div class="text-amber fs-2 fw-bold">
-                <i class="bi bi-star-fill"></i> {{ number_format($author->reviews_avg_rating ?? 0, 1) }}
+        <div class="col-md-9"></div>
+        <div class="col-md-3 text-end">
+            <div class="text-amber" style="font-size: 2.5rem; font-weight: 700; line-height: 1; font-family: 'Space Grotesk', sans-serif;">
+                <i class="bi bi-star-fill"></i> {{ number_format($avgRating, 1) }}
             </div>
-            <div class="text-muted-cine small">
+            <div class="text-muted-cine small mt-2">
                 {{ $author->completed_count ?? 0 }} съёмок · {{ $author->reviews_count ?? 0 }} отзывов
             </div>
         </div>
     </div>
 
-    {{-- ===== ТАБЫ ===== --}}
-    <div class="d-flex justify-content-between align-items-center border-bottom mb-4">
-        <ul class="nav cine-tabs">
-            <li class="nav-item"><a class="nav-link active" href="#portfolio">Портфолио</a></li>
-            <li class="nav-item"><a class="nav-link" href="#services">Услуги</a></li>
-            <li class="nav-item"><a class="nav-link" href="#schedule">Расписание</a></li>
-        </ul>
-        <a href="#services" class="btn btn-amber">
+    {{-- ===== ТАБЫ + КНОПКА ЗАБРОНИРОВАТЬ ===== --}}
+    <div class="author-tabs-wrapper">
+        <nav class="author-tabs">
+            <a href="#portfolio" class="author-tab active">Портфолио</a>
+            <a href="#services" class="author-tab">Услуги</a>
+            <a href="#reviews" class="author-tab">Отзывы</a>
+            <a href="#about" class="author-tab">О себе</a>
+            <a href="#schedule" class="author-tab">Расписание</a>
+        </nav>
+        <a href="{{ route('bookings.create', ['author' => $author, 'service_id' => $author->services->first()?->id]) }}"
+           class="btn-book">
             Забронировать <i class="bi bi-arrow-up-right"></i>
         </a>
     </div>
 
-    {{-- ===== ПОРТФОЛИО ===== --}}
+    {{-- ===== ПОРТФОЛИО — MASONRY ===== --}}
     <section id="portfolio" class="mb-5">
         <h2 class="display-title mb-3">Истории в кадре</h2>
 
@@ -84,43 +109,36 @@
             @endforeach
         </div>
 
-        {{-- Masonry-сетка с поддержкой фото/видео/iframe --}}
-        <div class="portfolio-grid">
-            @foreach($author->portfolios as $item)
-                <div class="portfolio-grid-item" data-category="cat-{{ $item->category_id }}">
-                    <div class="position-relative">
-                        @if($item->media_type === 'video_embed')
-                            {{-- YouTube/Vimeo --}}
-                            <div class="ratio ratio-16x9">
-                                <iframe src="{{ $item->file_path }}"
-                                        title="{{ $item->title }}"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen loading="lazy"></iframe>
-                            </div>
-                            <span class="badge-duration">
-                                <i class="bi bi-play-fill"></i>
-                                {{ $item->formatted_duration }}
-                            </span>
-                        @elseif($item->media_type === 'video')
-                            {{-- Локальное mp4 --}}
-                            <video src="{{ $item->url }}"
-                                   controls
-                                   preload="metadata"
-                                   poster="{{ asset('image/portfolio/port-m.png') }}"
-                                   style="width: 100%; display: block;"></video>
-                            <span class="badge-duration">
-                                <i class="bi bi-play-fill"></i>
-                                {{ $item->formatted_duration }}
-                            </span>
-                        @else
-                            {{-- Фото --}}
-                            <img src="{{ $item->url }}"
-                                 alt="{{ $item->title }}"
-                                 loading="lazy">
-                        @endif
+        {{-- Masonry-сетка --}}
+        <div class="portfolio-masonry">
+            @forelse($author->portfolios as $item)
+                <div class="portfolio-item" data-category="cat-{{ $item->category_id }}">
+                    @if($item->media_type === 'video_embed')
+                        <div class="ratio ratio-16x9 h-100">
+                            <iframe src="{{ $item->file_path }}" title="{{ $item->title }}"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    @elseif($item->media_type === 'video')
+                        <video src="{{ $item->url }}" preload="metadata"
+                               poster="{{ asset('image/portfolio/port-m.png') }}"></video>
+                        <div class="portfolio-play">
+                            <i class="bi bi-play-fill"></i> {{ $item->formatted_duration }}
+                        </div>
+                    @else
+                        {{-- photo / image --}}
+                        <img src="{{ $item->url }}" alt="{{ $item->title }}" loading="lazy">
+                    @endif
+                </div>
+            @empty
+                <div class="portfolio-item portfolio-large d-flex align-items-center justify-content-center"
+                     style="background: var(--cine-card); border: 1px dashed rgba(255,255,255,0.15);">
+                    <div class="text-center text-muted-cine">
+                        <i class="bi bi-image fs-1 d-block mb-2"></i>
+                        Пока нет работ в портфолио
                     </div>
                 </div>
-            @endforeach
+            @endforelse
         </div>
     </section>
 
@@ -141,8 +159,8 @@
 
                         <div class="fs-4 fw-bold mb-3">{{ $service->formatted_price }}</div>
 
-                        <a href="{{ route('bookings.create', ['author' => $author, 'service_id' => $service->id]) }}" 
-                        class="btn {{ $service->is_popular ? 'btn-amber' : 'btn-outline-light' }} w-100">
+                        <a href="{{ route('bookings.create', ['author' => $author, 'service_id' => $service->id]) }}"
+                           class="btn {{ $service->is_popular ? 'btn-amber' : 'btn-outline-light' }} w-100">
                             Забронировать <i class="bi bi-arrow-up-right"></i>
                         </a>
                     </div>
@@ -157,7 +175,8 @@
             <h2 class="display-title mb-0">Ближайшие свободные даты</h2>
             <div class="d-flex gap-2 flex-wrap">
                 @foreach($freeDates as $date)
-                    <a href="#" class="date-chip text-decoration-none">{{ $date->format('j F') }}</a>
+                    <a href="{{ route('bookings.create', ['author' => $author, 'service_id' => $author->services->first()?->id]) }}"
+                       class="date-chip text-decoration-none">{{ $date->format('j F') }}</a>
                 @endforeach
             </div>
         </div>
@@ -166,3 +185,15 @@
 </div>
 
 @endsection
+
+@push('scripts')
+<script>
+    // Подсветка активного таба при клике
+    document.querySelectorAll('.author-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            document.querySelectorAll('.author-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+@endpush

@@ -7,11 +7,12 @@ use App\Models\Service;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class BookingController extends Controller
 {
     /**
-     * Шаг 1: Выбор услуги
+     * Выбор услуги (stepper 1–4 на одном URL)
      */
     public function create(Request $request, User $author)
     {
@@ -22,7 +23,6 @@ class BookingController extends Controller
         $selectedServiceId = (int) $request->query('service_id', 0) ?: null;
         $step = (int) $request->query('step', 1);
 
-        // Готовим массив услуг для JS (в контроллере, не в шаблоне)
         $servicesData = $author->services->map(fn($s) => [
             'id'          => $s->id,
             'title'       => $s->title,
@@ -33,17 +33,21 @@ class BookingController extends Controller
 
         $availabilityUrl = route('bookings.availability', $author);
 
+        // Возвращаем старые значения (если вернулись с ошибкой валидации)
+        $old = $request->old();
+
         return view('bookings.create', compact(
             'author',
             'selectedServiceId',
             'step',
             'servicesData',
-            'availabilityUrl'
+            'availabilityUrl',
+            'old'
         ));
     }
 
     /**
-     * Получение свободных слотов для автора на дату (AJAX)
+     * Свободные слоты (AJAX)
      */
     public function availability(Request $request, User $author)
     {
@@ -54,10 +58,8 @@ class BookingController extends Controller
             return response()->json(['slots' => []]);
         }
 
-        // Базовые слоты (можно расширить через настройки автора)
         $allSlots = ['10:00', '13:00', '17:00', '19:00'];
 
-        // Занятые слоты на эту дату
         $busySlots = Booking::where('author_id', $author->id)
             ->whereDate('booking_date', $date)
             ->whereIn('status', ['pending', 'confirmed'])
@@ -65,7 +67,6 @@ class BookingController extends Controller
             ->map(fn($t) => substr($t, 0, 5))
             ->toArray();
 
-        // Длительность услуги (в часах)
         $duration = 2;
         if ($serviceId) {
             $service = Service::find($serviceId);
@@ -74,8 +75,7 @@ class BookingController extends Controller
             }
         }
 
-        // Фильтруем слоты: убираем занятые и те, что конфликтуют по длительности
-        $freeSlots = array_filter($allSlots, function ($slot) use ($busySlots, $duration, $date, $author) {
+        $freeSlots = array_filter($allSlots, function ($slot) use ($busySlots, $duration) {
             $slotTime = strtotime($slot);
             for ($h = 0; $h < $duration; $h++) {
                 $checkTime = date('H:i', strtotime("+$h hours", $slotTime));
@@ -99,13 +99,16 @@ class BookingController extends Controller
     {
         $validated = $request->validate([
             'service_id'     => 'required|exists:services,id',
-            'booking_date'   => 'required|date|after_or_equal:today',
-            'booking_time'   => 'required|date_format:H:i',
+            'booking_date'   => 'required|date',
+            'booking_time'   => 'required',
             'brief'          => 'nullable|string|max:1000',
             'location'       => 'nullable|string|max:255',
-            'payment_method' => 'required|in:card',
+            'payment_method' => 'nullable|in:card',
             'terms_accepted' => 'required|accepted',
         ]);
+
+        // Приводим время к H:i (страховка от "17:00:00" / "17:00 ")
+        $bookingTime = substr(trim($validated['booking_time']), 0, 5);
 
         // Проверка, что услуга принадлежит этому автору
         $service = Service::where('id', $validated['service_id'])
@@ -115,44 +118,61 @@ class BookingController extends Controller
         // Проверка занятости слота
         $exists = Booking::where('author_id', $author->id)
             ->whereDate('booking_date', $validated['booking_date'])
-            ->where('booking_time', $validated['booking_time'])
+            ->where('booking_time', $bookingTime)
             ->whereIn('status', ['pending', 'confirmed'])
             ->exists();
 
         if ($exists) {
-            return back()->withErrors(['booking_time' => 'Этот слот уже занят. Выберите другое время.']);
+            return $this->failBack($request, $author, [
+                'booking_time' => 'Этот слот уже занят. Выберите другое время.',
+            ]);
         }
 
-        // Расчёт предоплаты (25% от суммы)
         $prepayment = round($service->price * 0.25, 2);
-        $remaining = $service->price - $prepayment;
+        $remaining  = $service->price - $prepayment;
 
         DB::beginTransaction();
         try {
             $booking = Booking::create([
-                'booking_number' => 'CF-' . now()->format('dmy'),
-                'client_id'      => auth()->id() ?? 1, // TODO: заменить на реального клиента
+                'booking_number' => 'CF-' . now()->format('dmy') . '-' . strtoupper(substr(uniqid(), -4)),
+                'client_id'      => Auth::id(),
                 'author_id'      => $author->id,
                 'service_id'     => $service->id,
                 'booking_date'   => $validated['booking_date'],
-                'booking_time'   => $validated['booking_time'],
+                'booking_time'   => $bookingTime,
                 'status'         => 'pending',
                 'brief'          => $validated['brief'] ?? null,
                 'location'       => $validated['location'] ?? null,
                 'total_price'    => $service->price,
                 'prepayment'     => $prepayment,
                 'remaining'      => $remaining,
-                'payment_method' => $validated['payment_method'],
+                'payment_method' => $validated['payment_method'] ?? 'card',
                 'terms_accepted' => true,
             ]);
 
             DB::commit();
 
-            return redirect()->route('bookings.success', $booking->id);
+            //  Успех → страница успеха
+            return redirect()->route('bookings.success', $booking->id)
+                ->with('success', 'Бронирование оформлено!');
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error' => 'Ошибка при создании брони: ' . $e->getMessage()]);
+            return $this->failBack($request, $author, [
+                'error' => 'Ошибка при создании брони: ' . $e->getMessage(),
+            ]);
         }
+    }
+
+    /**
+     * Возврат на шаг 4 с сохранением данных 
+     */
+    private function failBack(Request $request, User $author, array $errors)
+    {
+        return redirect()
+            ->route('bookings.create', $author)
+            ->withInput($request->all())
+            ->with('errors', $errors)
+            ->with('step', 4); 
     }
 
     /**

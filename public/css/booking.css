@@ -1,4 +1,4 @@
-/* ===== BOOKING — Светлая тема бронирования ===== */
+/* ===== BOOKING ===== */
 .booking-body {
     background: #F5F5F7;
     color: #0E0E10;
@@ -53,16 +53,15 @@
 .booking-stepper {
     background: #0E0E10;
     border-radius: 16px;
-    padding: 14px 1rem; /* увеличенный padding сверху/снизу под перфорацию */
+    padding: 14px 1rem; 
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 0.75rem;
     position: relative;
     margin-bottom: 2rem;
-    overflow: hidden; /* ← главное: обрезает всё, что вылезает */
+    overflow: hidden; 
 }
 
-/* Перфорация сверху и снизу — внутри блока */
 .booking-stepper::before,
 .booking-stepper::after {
     content: '';
@@ -178,7 +177,7 @@
     white-space: nowrap;
 }
 
-/* Radio-индикатор (круг слева) */
+/* Radio-индикатор  */
 .service-option::before {
     content: '';
     position: absolute;

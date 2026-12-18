@@ -40,13 +40,14 @@
             {{-- Правая часть --}}
             <div class="d-flex align-items-center gap-3">
                 <div class="dropdown">
-                    <button class="btn btn-link text-muted-cine dropdown-toggle p-0" data-bs-toggle="dropdown">
+                    <button type="button" class="city-dropdown-toggle dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                         {{ session('selected_city', 'Москва') }}
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
+                    <ul class="dropdown-menu city-dropdown-menu">
                         @foreach(\App\Models\City::all() as $city)
                             <li>
-                                <a class="dropdown-item" href="{{ route('set.city', $city->name) }}">
+                                <a class="dropdown-item {{ session('selected_city') === $city->name ? 'active' : '' }}"
+                                href="{{ route('set.city', $city->name) }}">
                                     {{ $city->name }}
                                 </a>
                             </li>

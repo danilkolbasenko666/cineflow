@@ -1,6 +1,5 @@
 /**
  * CineFlow — Основной JavaScript
- * Подключается на всех страницах через layouts/app.blade.php
  */
 
 document.addEventListener('DOMContentLoaded', function () {

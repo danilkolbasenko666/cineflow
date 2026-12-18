@@ -36,7 +36,6 @@ class AuthorController extends Controller
         })->get();
 
         // Ближайшие свободные даты (заглушка: следующие 4 дня после +14 дней от сегодня)
-        // В будущем заменим на реальную проверку по таблице bookings
         $freeDates = collect(range(14, 45))
             ->map(fn($day) => now()->addDays($day))
             ->take(4);

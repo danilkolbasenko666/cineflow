@@ -10,8 +10,8 @@
 <section class="hero-carousel">
     {{-- Слайды --}}
     <div class="hero-slide active" style="background-image: url('{{ asset('image/hero.png') }}');"></div>
-    <div class="hero-slide" style="background-image: url('{{ asset('image/portfolio/port-v.png') }}');"></div>
-    <div class="hero-slide" style="background-image: url('{{ asset('image/portfolio/port-k.png') }}');"></div>
+    <div class="hero-slide" style="background-image: url('{{ asset('image/authors/hero-k.png') }}');"></div>
+    <div class="hero-slide" style="background-image: url('{{ asset('image/authors/hero-s.png') }}');"></div>
 
     {{-- Контент поверх карусели --}}
     <div class="hero-content">
@@ -142,7 +142,69 @@
 
         <div class="row g-4">
             @foreach($topAuthors as $author)
-                @include('layouts.partials.author-card', ['author' => $author])
+                <div class="col-md-6 col-lg-4">
+                    <a href="{{ route('authors.show', $author) }}" class="cine-card-link d-block h-100 text-decoration-none">
+                        <div class="cine-card h-100">
+
+                            {{-- Превью портфолио — ЯВНЫЙ ПУТЬ К КАРТИНКЕ --}}
+                            <div class="author-card-media">
+                                @php
+                                    $previewUrl = $author->portfolios->first()
+                                        ? (filter_var($author->portfolios->first()->file_path, FILTER_VALIDATE_URL)
+                                            ? $author->portfolios->first()->file_path
+                                            : (file_exists(public_path('image/' . $author->portfolios->first()->file_path))
+                                                ? asset('image/' . $author->portfolios->first()->file_path)
+                                                : asset('image/portfolio/port-m.png')))
+                                        : asset('image/portfolio/port-m.png');
+                                @endphp
+                                <img src="{{ $previewUrl }}" alt="{{ $author->name }}">
+
+                                {{-- Сердечко "В избранное" --}}
+                                @php
+                                    $isFav = auth()->check()
+                                        && auth()->user()->favorites()->where('author_id', $author->id)->exists();
+                                @endphp
+                                <button class="btn-favorite {{ $isFav ? 'active' : '' }}"
+                                        title="В избранное"
+                                        data-author-id="{{ $author->id }}">
+                                    <i class="bi {{ $isFav ? 'bi-heart-fill' : 'bi-heart' }}"></i>
+                                </button>
+                            </div>
+
+                            {{-- Контент карточки --}}
+                            <div class="p-3">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <img src="{{ $author->avatar ? asset('image/' . $author->avatar) : 'https://i.pravatar.cc/80?u=' . $author->id }}"
+                                         alt="{{ $author->name }}"
+                                         class="rounded-circle"
+                                         width="44" height="44"
+                                         style="object-fit: cover;">
+                                    <div>
+                                        <div class="fw-semibold text-white">{{ $author->name }}</div>
+                                        <div class="text-muted-cine small">
+                                            {{ $author->services->first()?->category?->name ?? 'Кинематограф' }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-2 text-muted-cine small mb-3">
+                                    <span class="text-amber">
+                                        <i class="bi bi-star-fill"></i>
+                                        {{ number_format($author->reviews_avg_rating ?? 4.9, 1) }}
+                                    </span>
+                                    <span>·</span>
+                                    <span>{{ $author->completed_count ?? 84 }} заказа</span>
+                                </div>
+
+                                <hr class="border-secondary">
+
+                                <div class="fw-bold text-white">
+                                    от {{ number_format((float)($author->services->min('price') ?? 12000), 0, ',', ' ') }} ₽
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
             @endforeach
         </div>
     </div>
@@ -188,16 +250,25 @@
 {{-- ============================================================
      СЕКЦИЯ 5: ОТЗЫВ КЛИЕНТА
      ============================================================ --}}
-<section class="py-5">
+@php
+    // Подбираем рабочую картинку отзыва (первый существующий файл)
+    $reviewImageCandidates = ['videorofil.png', 'portfolio/port-v.png', 'portfolio/port-m.png'];
+    $reviewImage = 'portfolio/port-m.png';
+    foreach ($reviewImageCandidates as $c) {
+        if (file_exists(public_path('image/' . $c))) { $reviewImage = $c; break; }
+    }
+@endphp
+
+<section class="py-5 review-section position-relative">
     <div class="container">
         <span class="section-eyebrow">По ту сторону объектива</span>
         <h2 class="section-title mb-5">Не просто кадры. Чувства.</h2>
 
         <div class="row align-items-center g-5">
-            {{-- Карточка с видео --}}
+            {{-- Карточка с фото/видео --}}
             <div class="col-md-5">
                 <div class="review-card">
-                    <img src="{{ asset('image/videorofil.png') }}" alt="Отзыв">
+                    <img src="{{ asset('image/' . $reviewImage) }}" alt="Отзыв клиента">
                     <div class="review-play">
                         <i class="bi bi-play-fill"></i>
                     </div>
@@ -211,17 +282,21 @@
                     А потом пересматривали<br>
                     этот день снова и снова».
                 </blockquote>
-                <p class="review-meta mb-0">
+
+                <p class="review-meta mb-2">
                     Анна и Михаил · Свадебная съёмка
-                    <span class="review-stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                    </span>
                 </p>
 
+                {{-- Звёзды — отдельной строкой ПОД надписями --}}
+                <div class="review-stars mb-4">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                </div>
+
+                {{-- Навигация — прижата вправо --}}
                 <div class="review-nav">
                     <span>01 / 08</span>
                     <button type="button"><i class="bi bi-arrow-left"></i></button>
@@ -230,6 +305,14 @@
             </div>
         </div>
     </div>
+
+    {{-- Боковые стрелки карусели  --}}
+    <button class="review-side-arrow review-side-arrow-left" type="button">
+        <i class="bi bi-chevron-left"></i>
+    </button>
+    <button class="review-side-arrow review-side-arrow-right" type="button">
+        <i class="bi bi-chevron-right"></i>
+    </button>
 </section>
 
 @endsection

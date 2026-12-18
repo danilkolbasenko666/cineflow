@@ -5,17 +5,25 @@
 @section('content')
 
 <div class="page-header">
-    <h1 class="page-title">Все заявки</h1>
-    <p class="page-subtitle">Управляйте входящими бронированиями.</p>
+    <h1 class="page-title">Заявки</h1>
+    <p class="page-subtitle">Все входящие бронирования от клиентов.</p>
+    <div class="page-meta">ДЕМО-ДАННЫЕ · {{ now()->translatedFormat('F Y') }}</div>
 </div>
 
+{{-- Фильтры статусов --}}
 <div class="status-tabs">
-    <a href="{{ route('author.bookings') }}" class="status-tab {{ !$status ? 'active' : '' }}">Активные</a>
-    <a href="{{ route('author.bookings', ['status' => 'pending']) }}" class="status-tab {{ $status === 'pending' ? 'active' : '' }}">Ожидает</a>
-    <a href="{{ route('author.bookings', ['status' => 'confirmed']) }}" class="status-tab {{ $status === 'confirmed' ? 'active' : '' }}">Подтверждён</a>
-    <a href="{{ route('author.bookings', ['status' => 'in_progress']) }}" class="status-tab {{ $status === 'in_progress' ? 'active' : '' }}">В работе</a>
-    <a href="{{ route('author.bookings', ['status' => 'completed']) }}" class="status-tab {{ $status === 'completed' ? 'active' : '' }}">Готово</a>
-    <a href="{{ route('author.bookings', ['status' => 'cancelled']) }}" class="status-tab {{ $status === 'cancelled' ? 'active' : '' }}">Отменён</a>
+    <a href="{{ route('author.bookings') }}"
+       class="status-tab {{ !$status ? 'active' : '' }}">Все</a>
+    <a href="{{ route('author.bookings', ['status' => 'pending']) }}"
+       class="status-tab {{ $status === 'pending' ? 'active' : '' }}">Ожидают</a>
+    <a href="{{ route('author.bookings', ['status' => 'confirmed']) }}"
+       class="status-tab {{ $status === 'confirmed' ? 'active' : '' }}">Подтверждены</a>
+    <a href="{{ route('author.bookings', ['status' => 'in_progress']) }}"
+       class="status-tab {{ $status === 'in_progress' ? 'active' : '' }}">В работе</a>
+    <a href="{{ route('author.bookings', ['status' => 'completed']) }}"
+       class="status-tab {{ $status === 'completed' ? 'active' : '' }}">Готово</a>
+    <a href="{{ route('author.bookings', ['status' => 'cancelled']) }}"
+       class="status-tab {{ $status === 'cancelled' ? 'active' : '' }}">Отменены</a>
 </div>
 
 @if($bookings->count() > 0)
@@ -28,26 +36,30 @@
                     <div>
                         <div class="fw-semibold">{{ $booking->client->name }}</div>
                         <div class="text-muted-cine small">
-                            {{ $booking->service->title }} · {{ $booking->booking_date->format('j F Y') }}, {{ substr($booking->booking_time, 0, 5) }}
+                            {{ $booking->service->title }} · {{ $booking->booking_date->format('j F') }}, {{ substr($booking->booking_time, 0, 5) }}
                         </div>
                     </div>
-                </div>
-                <div>
-                    <span class="status-badge status-{{ $booking->status }}">
-                        {{ $booking->getStatusLabel() }}
-                    </span>
                 </div>
                 <div class="booking-price">{{ number_format((float)$booking->total_price, 0, ',', ' ') }} ₽</div>
                 <div class="booking-actions">
                     @if($booking->status === 'pending')
-                        <form action="{{ route('author.bookings.confirm', $booking) }}" method="POST" class="d-inline">
+                        <form action="{{ route('author.bookings.confirm', $booking) }}" method="POST">
                             @csrf
-                            <button type="submit" class="btn btn-amber btn-sm">Подтвердить</button>
+                            <button type="submit" class="booking-action-btn btn-confirm">
+                                Подтвердить
+                            </button>
                         </form>
-                        <form action="{{ route('author.bookings.cancel', $booking) }}" method="POST" class="d-inline">
+                        <form action="{{ route('author.bookings.cancel', $booking) }}" method="POST"
+                              onsubmit="return confirm('Отклонить заявку?')">
                             @csrf
-                            <button type="submit" class="btn btn-outline-secondary btn-sm">Отклонить</button>
+                            <button type="submit" class="booking-action-btn btn-reject">
+                                Отклонить
+                            </button>
                         </form>
+                    @else
+                        <span class="status-badge status-{{ $booking->status }}">
+                            {{ ucfirst(str_replace('_', ' ', $booking->status)) }}
+                        </span>
                     @endif
                 </div>
             </div>
@@ -56,7 +68,7 @@
 @else
     <div class="text-center py-5 text-muted-cine">
         <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-        Нет заявок в этой категории
+        Заявок нет
     </div>
 @endif
 

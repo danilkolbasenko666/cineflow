@@ -17,15 +17,13 @@ class CatalogController extends Controller
         $rating   = $request->query('rating');
         $sort     = $request->query('sort', 'popular');
 
-        // Город: сначала из запроса, потом из сессии, потом по умолчанию
         $city = $request->query('city') ?? session('selected_city', 'Москва');
 
-        // Сохраняем выбранный город в сессию (чтобы шапка показывала актуальный)
         if ($request->has('city')) {
             session(['selected_city' => $city]);
         }
 
-        // Базовый запрос: только авторы, с подгрузкой связей
+        // Базовый запрос
         $query = User::where('role', 'author')
             ->with(['services' => fn($q) => $q->orderBy('price'), 'portfolios'])
             ->withCount([
@@ -46,7 +44,7 @@ class CatalogController extends Controller
             $query->where('city', $city);
         }
 
-        // Фильтр по бюджету (через диапазон цен услуг)
+        // Фильтр по бюджету 
         $query->whereHas('services', function ($q) use ($minPrice, $maxPrice) {
             $q->whereBetween('price', [$minPrice, $maxPrice]);
         });
